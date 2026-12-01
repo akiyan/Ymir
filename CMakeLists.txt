@@ -31,6 +31,7 @@ option(Ymir_DEV_BUILD "Mark as a development build" ON)
 option(Ymir_EXTRA_INLINING "Enable more aggressive inlining (slows down build!)" "${is_top_level}")
 option(Ymir_ENABLE_TESTS "Enable tests for Ymir" "${is_top_level}")
 option(Ymir_ENABLE_SANDBOX "Compile the sandbox app" "${is_top_level}")
+option(Ymir_ENABLE_GDB "Compile the headless GDB stdio frontend" OFF)
 option(Ymir_ENABLE_YMDASM "Compile the disassembly tool" "${is_top_level}")
 option(Ymir_ENABLE_IPO "Enable IPO / LTO for Ymir" ON)
 option(Ymir_ENABLE_DEVLOG "Enable development logs" ${Ymir_DEV_BUILD})
@@ -160,6 +161,10 @@ ymir_configure_pgo()
 
 ## Include project libraries
 add_subdirectory(libs)
+
+if (Ymir_ENABLE_GDB)
+    add_subdirectory(apps/ymir-gdb)
+endif ()
 
 if (NOT Ymir_LIBRARY_ONLY)
     ## Include apps
